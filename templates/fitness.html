@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фитнес - Infostock</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="shortcut icon" type="image/x-icon" href="/assets/images/hello.png">
+</head>
+<body>
+
+    <header class="header" data-header>
+        <div class="container">
+            <a href="/" class="logo">
+                <ion-icon name="barbell-sharp"></ion-icon>
+                <span class="span">Infostock</span>
+            </a>
+
+            <nav class="navbar" data-navbar>
+                <ul class="navbar-list">
+                    <li><a href="/pitanie" class="navbar-link">Питание</a></li>
+                    <li><a href="/fitnes" class="navbar-link active">Фитнес</a></li>
+                    <li><a href="/psihologiya" class="navbar-link">Психология</a></li>
+                    <li><a href="/blog" class="navbar-link">Блог</a></li>
+                    <li><a href="/uspeh" class="navbar-link">Успехи читателей</a></li>
+                </ul>
+            </nav>
+
+            <div id="authButtonsContainer">
+                <button type="button" id="joinButton" class="btn btn-secondary">Присоединяйтесь</button>
+            </div>
+
+            <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <article>
+
+            <section class="section hero bg-dark has-after has-bg-image" id="home" style="background-image: url('/assets/images/hero-bg.png'); padding-block-start: calc(var(--section-padding) + 120px);">
+                <div class="container">
+                    <div class="hero-content text-center">
+                        <p class="hero-subtitle">
+                            <strong class="strong">Движение</strong> — это жизнь
+                        </p>
+                        <h1 class="h1 hero-title">Фитнес для гармонии тела</h1>
+                        <p class="section-text">
+                            Тренировки дома и в зале, советы для новичков, программы и мотивация — всё, чтобы стать сильнее и увереннее.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="section blog" style="padding-block-start: 60px;">
+                <div class="container">
+
+                    <p class="section-subtitle text-center">Наши статьи</p>
+                    <h2 class="h2 section-title text-center">Фитнес</h2>
+
+                    {% if articles %}
+                        <ul class="blog-list has-scrollbar">
+                            {% for article in articles %}
+                                <li class="scrollbar-item">
+                                    <div class="blog-card">
+
+                                        <div class="card-banner img-holder" style="--width: 440; --height: 270;">
+                                            {% if article.image %}
+                                                <img src="{{ article.image }}" width="440" height="270" loading="lazy"
+                                                     alt="{{ article.title }}" class="img-cover">
+                                            {% else %}
+                                                <img src="/assets/images/blog-2.jpg" width="440" height="270" loading="lazy"
+                                                     alt="{{ article.title }}" class="img-cover">
+                                            {% endif %}
+
+                                            <time class="card-meta" datetime="{{ article.created_at }}">
+                                                {{ article.created_at.strftime('%d %B') }}
+                                            </time>
+                                        </div>
+
+                                        <div class="card-content">
+                                            <h3 class="h3">
+                                                <a href="/article/{{ article.slug }}" class="card-title">{{ article.title }}</a>
+                                            </h3>
+
+                                            <p class="card-text">
+                                                {{ article.content[:250] }}
+                                            </p>
+
+                                            <a href="/article/{{ article.slug }}" class="btn-link has-before">Читать далее</a>
+                                        </div>
+
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-center" style="font-size: 1.8rem; color: var(--sonic-silver); margin-top: 50px;">
+                            Скоро здесь появятся вдохновляющие статьи о фитнесе 💪
+                        </p>
+                    {% endif %}
+
+                </div>
+            </section>
+
+        </article>
+    </main>
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <div id="authModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000;">
+    <div style="background: white; padding: 30px; border-radius: 16px; max-width: 420px; width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative;">
+        <span class="close-modal" style="position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #aaa;">&times;</span>
+        
+        <div id="modalBody">
+            <p style="text-align: center;">Загрузка...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const modal = document.getElementById("authModal");
+    const modalBody = document.getElementById("modalBody");
+    const authButtonsContainer = document.getElementById("authButtonsContainer");
+
+    async function updateHeaderAndModal() {
+        const res = await fetch('/api/me');
+        const data = await res.json();
+
+        if (data.logged_in) {
+            authButtonsContainer.innerHTML = `
+                <span style="color: white; margin-right: 30px; font-weight: 100;">Привет, ${data.username}!</span>
+                <a href="/logout" class="btn btn-secondary">Выйти</a>
+            `;
+
+
+            modalBody.innerHTML = `
+                <h2 style="text-align: center; color: #4CAF50;">Ты теперь с нами, ${data.username}! 🌳</h2>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="/logout" class="btn btn-secondary" style="padding: 14px 28px;">Выйти</a>
+                </div>
+            `;
+        } else {
+            authButtonsContainer.innerHTML = `
+                <button type="button" id="joinButton" class="btn btn-secondary">Присоединяйтесь</button>
+            `;
+            modalBody.innerHTML = `
+                <h2 style="text-align: center; color: #4CAF50;">Присоединяйся к Infostock 💚</h2>
+                <p id="authError" style="color: red; text-align: center; font-weight: bold; margin: 15px 0;"></p>
+
+                <form id="registerForm" style="margin-bottom: 30px;">
+                    <h3 style="text-align: center;">Регистрация</h3>
+                    <input type="text" name="username" placeholder="Имя" required style="width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                    <input type="password" name="password" placeholder="Пароль" required style="width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                    <button type="submit" style="width: 100%; padding: 14px; background: #4CAF50; color: white; border: none; border-radius: 8px; cursor: pointer;">Зарегистрироваться</button>
+                </form>
+
+                <p style="text-align: center; color: #666;">или</p>
+
+                <form id="loginForm">
+                    <h3 style="text-align: center;">Вход</h3>
+                    <input type="text" name="username" placeholder="Имя" required style="width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                    <input type="password" name="password" placeholder="Пароль" required style="width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                    <button type="submit" style="width: 100%; padding: 14px; background: #333; color: white; border: none; border-radius: 8px; cursor: pointer;">Войти</button>
+                </form>
+            `;
+
+            document.getElementById("registerForm").onsubmit = async (e) => {
+                e.preventDefault();
+                const errorP = document.getElementById("authError");
+                errorP.textContent = "";
+                const fd = new FormData(e.target);
+                const r = await fetch("/api/register", { method: "POST", body: fd });
+                const json = await r.json();
+                if (json.success) {
+                    updateHeaderAndModal();
+                } else {
+                    errorP.textContent = json.error;
+                }
+            };
+
+            document.getElementById("loginForm").onsubmit = async (e) => {
+                e.preventDefault();
+                const errorP = document.getElementById("authError");
+                errorP.textContent = "";
+                const fd = new FormData(e.target);
+                const r = await fetch("/api/login", { method: "POST", body: fd });
+                const json = await r.json();
+                if (json.success) {
+                    updateHeaderAndModal();
+                } else {
+                    errorP.textContent = json.error;
+                }
+            };
+
+            
+            document.getElementById("joinButton").onclick = (e) => {
+                e.preventDefault();
+                modal.style.display = "flex";
+            };
+        }
+    }
+
+    updateHeaderAndModal();
+
+    authButtonsContainer.addEventListener("click", (e) => {
+        if (e.target.id === "joinButton") {
+            e.preventDefault();
+            modal.style.display = "flex";
+        }
+    });
+
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.style.display = "none";
+    });
+    document.querySelector(".close-modal").addEventListener("click", () => modal.style.display = "none");
+});
+</script>
+</body>
+</html>

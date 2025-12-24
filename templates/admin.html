@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админка - Infostock</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            </a>
+            <a href="/" class="btn btn-secondary">На главную</a>
+        </div>
+    </header>
+
+    <main class="section" style="padding-block-start: 120px;">
+        <div class="container">
+            <h1 class="h1 text-center" style="color: var(--coquelicot); margin-bottom: 40px;">Админ-панель</h1>
+
+            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: var(--shadow-1); margin-bottom: 50px;">
+                <h2 class="h2" style="color: var(--coquelicot); margin-bottom: 20px;">Добавить статью</h2>
+                <form action="/admin/add-article" method="post">
+                    <input type="password" name="password" placeholder="Пароль админа" required style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc;">
+                    <input type="text" name="title" placeholder="Заголовок" required style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc;">
+                    <input type="text" name="slug" placeholder="Slug" required style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc;">
+                    <select name="category" required style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc;">
+                        <option value="pitanie">Питание</option>
+                        <option value="fitnes">Фитнес</option>
+                        <option value="psihologiya">Психология</option>
+                        <option value="blog">Блог</option>
+                    </select>
+                    <input type="text" name="image" placeholder="Путь к картинке" style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc;">
+                    <textarea name="content" placeholder="Текст статьи" rows="10" required style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc;"></textarea>
+                    <button type="submit" class="btn btn-primary">Добавить статью</button>
+                </form>
+            </div>
+
+            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: var(--shadow-1);">
+                <h2 class="h2" style="color: var(--coquelicot); margin-bottom: 20px;">Добавить историю успеха</h2>
+                <form action="/admin/add-story" method="post">
+                    <input type="password" name="password" placeholder="Пароль админа" required style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc;">
+                    <input type="text" name="name" placeholder="Имя человека" required style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc;">
+                    <input type="text" name="photo" placeholder="Путь к фото (необязательно)" style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc;">
+                    <textarea name="story_text" placeholder="Текст истории..." rows="8" required></textarea>                    <button type="submit" class="btn btn-primary">Добавить историю</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

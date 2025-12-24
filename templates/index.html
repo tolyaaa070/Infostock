@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infostock</title>
+  <link rel="shortcut icon" type="image/x-icon" href="assets/images/kitty.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Catamaran:wght@600;700;800;900&family=Rubik:wght@400;500;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="preload" as="image" href="./assets/images/hero-banner.png">
+  <link rel="preload" as="image" href="./assets/images/hero-circle-one.png">
+  <link rel="preload" as="image" href="./assets/images/hero-circle-two.png">
+  <link rel="preload" as="image" href="./assets/images/heart-rate.svg">
+  <link rel="preload" as="image" href="./assets/images/calories.svg">
+
+</head>
+
+<body id="top">
+  <header class="header" data-header>
+    <div class="container">
+
+      <a href="#" class="logo">
+        <ion-icon name="barbell-sharp" aria-hidden="true"></ion-icon>
+        
+        <span class="span">Infostock</span>
+      </a>
+      
+        <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
+          <ion-icon name="close-sharp" aria-hidden="true"></ion-icon>
+        </button>
+      <nav class="navbar" data-navbar>
+        <ul class="navbar-list">
+        <li><a href="#about" class="navbar-link">Питание</a></li>
+        <li><a href="#fitnes" class="navbar-link">Фитнес</a></li>
+        <li><a href="/psihologiya" class="navbar-link">Психология</a></li>
+        <li><a href="#blog" class="navbar-link">Блог</a></li>
+      <li><a href="/uspeh" class="navbar-link">Успехи читателей</a></li>
+    </ul>
+    </nav>
+        <div id="authButtonsContainer" class="header-auth">
+    <button type="button" id="joinButton" class="btn btn-secondary">Присоединяйтесь</button>
+    </div>
+              <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </button>
+
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <section class="section hero bg-dark has-after has-bg-image" id="home" aria-label="hero" data-section
+        style="background-image: url('./assets/images/hero-bg.png')">
+        <div class="container">
+
+          <div class="hero-content">
+
+            <p class="hero-subtitle">
+              <strong class="strong">Лучший</strong>Мотиватор
+            </p>
+
+            <h5 class="h1 hero-title">Усердно трудись и улучши свою жизнь.</h5>
+
+            <p class="section-text">
+              Каждый день — новая возможность стать лучше.
+            </p>
+
+            <a href="/blog" class="btn btn-primary">Начинай</a>
+
+          </div>
+
+<div class="hero-banner">
+
+  <div class="hero-girl">
+    <img src="./assets/images/pitalka_krasotka.png" width="660" height="753" alt="hero banner" class="w-100">
+  </div>
+
+  <img src="./assets/images/hero-circle-one.png" class="circle circle-1" aria-hidden="true">
+  <img src="./assets/images/hero-circle-two.png" class="circle circle-2" aria-hidden="true">
+
+  <img src="./assets/images/puls.png" class="abs-img abs-img-1" alt="heart rate">
+  <img src="./assets/images/calor.png" class="abs-img abs-img-2" alt="calories">
+
+</div>
+
+
+        </div>
+      </section>
+
+      <section class="section about" id="about" aria-label="about">
+        <div class="container">
+
+          <div class="about-banner has-after">
+            <img src="./assets/images/about-banner.png" width="660" height="648" loading="lazy" alt="about banner"
+              class="w-100">
+
+            <img src="./assets/images/about-circle-one.png" width="660" height="534" loading="lazy" aria-hidden="true"
+              alt="" class="circle circle-1">
+            <img src="./assets/images/about-circle-two.png" width="660" height="534" loading="lazy" aria-hidden="true"
+              alt="" class="circle circle-2">
+
+            <img src="./assets/images/infostock.png" width="650" height="154" loading="lazy" alt="fitness"
+              class="abs-img w-100">
+          </div>
+
+          <div class="about-content">
+
+            <p class="section-subtitle">Твое питание</p>
+
+            <h2 class="h2 section-title">Полезно не значит невкусно</h2>
+
+            <p class="section-text">
+              Вкус и польза могут идти вместе.
+            </p>
+
+            <p class="section-text">
+              Без жёстких диет, без чувства вины — только еда, 
+              которая поддерживает тебя и даёт силы быть активной каждый день.
+            </p>
+
+            <div class="wrapper">
+
+              <div class="about-coach">
+
+                <div>
+                  <p class="coach-title">-Наш Диетолог</p>
+                </div>
+
+              </div>
+
+              <a href="/pitanie" class="btn btn-primary">Узнать больше</a>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    <section class="section fitness" id="fitnes" aria-label="fitnes">
+      <section class="section video" aria-label="video">
+        <div class="container">
+
+          <div class="video-card has-before has-bg-image"
+            style="background-image: url('./assets/images/video-banner.jpg')">
+
+            <h2 class="h2 card-title">Исследуйте фитнес-жизнь</h2>
+
+            <button class="play-btn" aria-label="play video">
+              <ion-icon name="play-sharp" aria-hidden="true"></ion-icon>
+            </button>
+
+            <a href="https://www.youtube.com/@leralogunova" class="btn-link has-before">Наш You Tube</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+
+      <section class="section class bg-dark has-bg-image" id="class" aria-label="class"
+        style="background-image: url('./assets/images/classes-bg.png')">
+      <div class="container">
+
+      <p class="section-subtitle">Оффлайн фитнес занятии</p>
+
+      <h2 class="h2 section-title text-center">На каждый день в любое время</h2>
+
+      <div class="btn-center">
+        <a href="/fitnes" class="btn btn-primary">Подробнее</a>
+      </div>
+
+      </div>
+      </section>
+
+
+      <section class="section blog" id="blog" aria-label="blog">
+  <div class="container">
+
+    <p class="section-subtitle">Новые</p>
+
+    <h2 class="h2 section-title text-center">Последние записи в блоге</h2>
+
+    <ul class="blog-list has-scrollbar">
+
+      <li class="scrollbar-item">
+        <div class="blog-card">
+
+          <div class="card-banner img-holder" style="--width: 440; --height: 270;">
+            <img src="./assets/images/blog-1.jpg" width="440" height="270" loading="lazy"
+              alt="Первый поход в тренажёрный зал" class="img-cover">
+
+            <time class="card-meta" datetime="2022-12-07">7 — декабрь</time>
+          </div>
+
+          <div class="card-content">
+
+            <h3 class="h3">
+              <a href="/blog" class="card-title">Первый поход в тренажёрный зал</a>
+            </h3>
+
+            <p class="card-text">
+              Этот материал рассказывает о первых шагах в фитнесе, адаптации организма и формировании полезных привычек.
+              Здесь собраны простые и понятные советы для новичков.
+            </p>
+
+            <a href="/blog" class="btn-link has-before">Читать далее</a>
+
+          </div>
+
+        </div>
+      </li>
+
+      <li class="scrollbar-item">
+        <div class="blog-card">
+
+          <div class="card-banner img-holder" style="--width: 440; --height: 270;">
+            <img src="./assets/images/blog-2.jpg" width="440" height="270" loading="lazy"
+              alt="Как правильно распределять нагрузку" class="img-cover">
+
+            <time class="card-meta" datetime="2022-07-07">13 - декабрь</time>
+          </div>
+
+          <div class="card-content">
+
+            <h3 class="h3">
+              <a href="#" class="card-title">Как правильно распределять нагрузку на тренировках</a>
+            </h3>
+
+            <p class="card-text">
+              В статье рассматриваются основные принципы тренировочного процесса, важность баланса нагрузки и
+              восстановления для достижения стабильного результата.
+            </p>
+
+            <a href="/blog" class="btn-link has-before">Читать далее</a>
+
+          </div>
+
+        </div>
+      </li>
+
+      <li class="scrollbar-item">
+        <div class="blog-card">
+
+          <div class="card-banner img-holder" style="--width: 440; --height: 270;">
+            <img src="./assets/images/blog-3.jpg" width="440" height="270" loading="lazy"
+              alt="Роль питания в фитнесе" class="img-cover">
+
+            <time class="card-meta" datetime="2022-07-07">30 - ноябрь</time>
+          </div>
+
+          <div class="card-content">
+
+            <h3 class="h3">
+              <a href="/blog" class="card-title">Роль питания в достижении фитнес-целей</a>
+            </h3>
+
+            <p class="card-text">
+              Материал посвящён правильному питанию, его влиянию на самочувствие, уровень энергии и эффективность
+              тренировок.
+            </p>
+
+            <a href="assets/html/blog.html" class="btn-link has-before">Читать далее</a>
+
+          </div>
+
+        </div>
+      </li>
+
+    </ul>
+
+  </div>
+</section>
+
+
+    </article>
+  </main>
+
+  <section class="section footer" id="footer" aria-label="footer">
+  <footer class="footer">
+    <div class="section footer-top bg-dark has-bg-image" style="background-image: url('./assets/images/footer-bg.png')">
+      <div class="container">
+
+        <div class="footer-brand">
+
+          <a href="#" class="logo">
+            <ion-icon name="barbell-sharp" aria-hidden="true"></ion-icon>
+
+            <span class="span">Infostock</span>
+          </a>
+
+          <p class="footer-brand-text">
+            Гармония достигается через внимание к деталям и осознанный подход.
+          </p>
+
+          <div class="wrapper">
+
+            <img src="./assets/images/footer-clock.png" width="34" height="34" loading="lazy" alt="Clock">
+
+            <ul class="footer-brand-list">
+
+              <li>
+                <p class="footer-brand-title">Понедельник - Пятница</p>
+
+                <p>10:00 - 22:00</p>
+              </li>
+
+              <li>
+                <p class="footer-brand-title">Субботу - Воскресение</p>
+
+                <p>13:00 - 22:00</p>
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="footer-list-title has-before">Contact Us</p>
+          </li>
+
+          <li class="footer-list-item">
+            <div class="icon">
+              <ion-icon name="location" aria-hidden="true"></ion-icon>
+            </div>
+
+            <address class="address footer-link">
+              г.Бишкек ул.Чуй 100
+            </address>
+          </li>
+
+          <li class="footer-list-item">
+            <div class="icon">
+              <ion-icon name="call" aria-hidden="true"></ion-icon>
+            </div>
+
+            <div>
+              <a href="tel:18001213637" class="footer-link">+996 702 884 938</a>
+
+              <a href="tel:+915552348765" class="footer-link">+996 500 000 000</a>
+            </div>
+          </li>
+
+          <li class="footer-list-item">
+            <div class="icon">
+              <ion-icon name="mail" aria-hidden="true"></ion-icon>
+            </div>
+
+            <div>
+              <a href="mailto:info@fitlife.com" class="footer-link">infostock_kg@gmail.com</a>
+
+              <a href="mailto:services@fitlife.com" class="footer-link">infostock@gmail.com</a>
+            </div>
+          </li>
+
+        </ul>
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="footer-list-title has-before">Свяжись с нами</p>
+          </li>
+
+      <li>
+        <form class="footer-form" id="emailForm">
+          <input type="email" name="email_address" aria-label="email" placeholder="Оставь email" required class="input-field"id="emailInput">
+
+        <button type="submit" class="btn btn-primary" aria-label="Submit">
+          <ion-icon name="chevron-forward-sharp" aria-hidden="true"></ion-icon>
+        </button>
+      </form>
+
+        <p class="form-message" id="formMessage"></p>
+      </li>
+
+
+          <li>
+            <ul class="social-list">
+
+              <li>
+                <a href="https://www.facebook.com/dasmiafitness/" class="social-link">
+                  <ion-icon name="logo-facebook"></ion-icon>
+                </a>
+              </li>
+
+              <li>
+                <a href="https://www.instagram.com/ufcgym_kg/" class="social-link">
+                  <ion-icon name="logo-instagram"></ion-icon>
+                </a>
+              </li>
+
+              <li>
+                <a href="https://x.com/lf_bishkek/status/573418447180177409" class="social-link">
+                  <ion-icon name="logo-twitter"></ion-icon>
+                </a>
+              </li>
+
+            </ul>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+      </div>
+    </div>
+  </footer>
+</section>
+
+
+  <a href="#top" class="back-top-btn" aria-label="back to top" data-back-top-btn>
+    <ion-icon name="caret-up-sharp" aria-hidden="true"></ion-icon>
+  </a>
+
+  <script src="./assets/js/script.js" defer></script>
+  
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<div id="authModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000;">
+    <div style="background: white; padding: 30px; border-radius: 16px; max-width: 420px; width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative;">
+        <span class="close-modal" style="position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #aaa;">&times;</span>
+        
+        <div id="modalBody">
+            <p style="text-align: center;">Загрузка...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const modal = document.getElementById("authModal");
+    const modalBody = document.getElementById("modalBody");
+    const authButtonsContainer = document.getElementById("authButtonsContainer");
+
+    async function updateHeaderAndModal() {
+        const res = await fetch('/api/me');
+        const data = await res.json();
+
+        if (data.logged_in) {
+            authButtonsContainer.innerHTML = `
+                <span style="color: white; margin-right: 30px; font-weight: 100;">Привет, ${data.username}!</span>
+                <a href="/logout" class="btn btn-secondary">Выйти</a>
+            `;
+
+
+            modalBody.innerHTML = `
+                <h2 style="text-align: center; color: #4CAF50;">Ты теперь с нами, ${data.username}! 🌳</h2>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="/logout" class="btn btn-secondary" style="padding: 14px 28px;">Выйти</a>
+                </div>
+            `;
+        } else {
+            authButtonsContainer.innerHTML = `
+                <button type="button" id="joinButton" class="btn btn-secondary">Присоединяйтесь</button>
+            `;
+            modalBody.innerHTML = `
+                <h2 style="text-align: center; color: #4CAF50;">Присоединяйся к Infostock 💚</h2>
+                <p id="authError" style="color: red; text-align: center; font-weight: bold; margin: 15px 0;"></p>
+
+                <form id="registerForm" style="margin-bottom: 30px;">
+                    <h3 style="text-align: center;">Регистрация</h3>
+                    <input type="text" name="username" placeholder="Имя" required style="width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                    <input type="password" name="password" placeholder="Пароль" required style="width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                    <button type="submit" style="width: 100%; padding: 14px; background: #4CAF50; color: white; border: none; border-radius: 8px; cursor: pointer;">Зарегистрироваться</button>
+                </form>
+
+                <p style="text-align: center; color: #666;">или</p>
+
+                <form id="loginForm">
+                    <h3 style="text-align: center;">Вход</h3>
+                    <input type="text" name="username" placeholder="Имя" required style="width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                    <input type="password" name="password" placeholder="Пароль" required style="width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                    <button type="submit" style="width: 100%; padding: 14px; background: #333; color: white; border: none; border-radius: 8px; cursor: pointer;">Войти</button>
+                </form>
+            `;
+
+            document.getElementById("registerForm").onsubmit = async (e) => {
+                e.preventDefault();
+                const errorP = document.getElementById("authError");
+                errorP.textContent = "";
+                const fd = new FormData(e.target);
+                const r = await fetch("/api/register", { method: "POST", body: fd });
+                const json = await r.json();
+                if (json.success) {
+                    updateHeaderAndModal();
+                } else {
+                    errorP.textContent = json.error;
+                }
+            };
+
+            document.getElementById("loginForm").onsubmit = async (e) => {
+                e.preventDefault();
+                const errorP = document.getElementById("authError");
+                errorP.textContent = "";
+                const fd = new FormData(e.target);
+                const r = await fetch("/api/login", { method: "POST", body: fd });
+                const json = await r.json();
+                if (json.success) {
+                    updateHeaderAndModal();
+                } else {
+                    errorP.textContent = json.error;
+                }
+            };
+
+            
+            document.getElementById("joinButton").onclick = (e) => {
+                e.preventDefault();
+                modal.style.display = "flex";
+            };
+        }
+    }
+
+    updateHeaderAndModal();
+
+    authButtonsContainer.addEventListener("click", (e) => {
+        if (e.target.id === "joinButton") {
+            e.preventDefault();
+            modal.style.display = "flex";
+        }
+    });
+
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.style.display = "none";
+    });
+    document.querySelector(".close-modal").addEventListener("click", () => modal.style.display = "none");
+});
+</script>
+</body>
+
+</html>
